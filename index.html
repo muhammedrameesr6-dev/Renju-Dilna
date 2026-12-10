@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Renju &amp; Dilna — Wedding Invitation</title>
+    <meta
+      name="description"
+      content="Together with their families, Renju Reghu and Dilna Velayudhan invite you to celebrate their wedding."
+    />
+
+    <!-- Google Fonts: Cormorant Garamond & Jost -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN with custom theme tokens -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              background: "var(--background)",
+              foreground: "var(--foreground)",
+              card: "var(--card)",
+              "card-foreground": "var(--card-foreground)",
+              primary: "var(--primary)",
+              "primary-foreground": "var(--primary-foreground)",
+              secondary: "var(--secondary)",
+              "secondary-foreground": "var(--secondary-foreground)",
+              muted: "var(--muted)",
+              "muted-foreground": "var(--muted-foreground)",
+              accent: "var(--accent)",
+              "accent-foreground": "var(--accent-foreground)",
+              border: "var(--border)",
+              input: "var(--input)",
+              gold: "var(--gold)",
+              "gold-foreground": "var(--gold-foreground)",
+            },
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', "Georgia", "serif"],
+              sans: ['"Jost"', "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-background text-foreground font-sans selection:bg-gold/30">
+    <!-- Navbar -->
+    <header
+      id="navbar"
+      class="fixed inset-x-0 top-0 z-50 transition-all duration-500 glass shadow-sm"
+    >
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+        <a
+          href="#home"
+          class="font-serif text-2xl font-light tracking-[0.15em] text-foreground transition-colors hover:text-gold"
+        >
+          R <span class="text-gold">&amp;</span> D
+        </a>
+
+        <ul class="hidden items-center gap-8 lg:flex">
+          <li>
+            <a
+              href="#home"
+              class="text-xs font-medium uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:text-gold"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="#couple"
+              class="text-xs font-medium uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:text-gold"
+              >Couple</a
+            >
+          </li>
+          <li>
+            <a
+              href="#events"
+              class="text-xs font-medium uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:text-gold"
+              >Events</a
+            >
+          </li>
+          <li>
+            <a
+              href="#venue"
+              class="text-xs font-medium uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:text-gold"
+              >Venue</a
+            >
+          </li>
+          <li>
+            <a
+              href="#gallery"
+              class="text-xs font-medium uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:text-gold"
+              >Gallery</a
+            >
+          </li>
+          <li>
+            <a
+              href="#rsvp"
+              class="text-xs font-medium uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:text-gold"
+              >RSVP &amp; Wishes</a
+            >
+          </li>
+        </ul>
+
+        <div class="flex items-center gap-3">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-gold/25 text-foreground/80 transition-colors hover:border-gold hover:text-gold"
+          >
+            <!-- Sun icon (shown in dark mode) -->
+            <svg
+              id="icon-sun"
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <!-- Moon icon (shown in light mode) -->
+            <svg
+              id="icon-moon"
+              class="hidden"
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <button
+            id="menu-toggle"
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-gold/25 text-foreground/80 transition-colors hover:border-gold hover:text-gold lg:hidden"
+          >
+            <svg
+              id="icon-menu"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+            <svg
+              id="icon-close"
+              class="hidden"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Navigation Drawer -->
+      <div
+        id="mobile-menu"
+        class="hidden glass border-t border-gold/15 lg:hidden"
+      >
+        <ul class="flex flex-col gap-1 px-5 py-4">
+          <li>
+            <a
+              href="#home"
+              class="mobile-nav-link block rounded-lg px-3 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:bg-gold/10 hover:text-gold"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="#couple"
+              class="mobile-nav-link block rounded-lg px-3 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:bg-gold/10 hover:text-gold"
+              >Couple</a
+            >
+          </li>
+          <li>
+            <a
+              href="#events"
+              class="mobile-nav-link block rounded-lg px-3 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:bg-gold/10 hover:text-gold"
+              >Events</a
+            >
+          </li>
+          <li>
+            <a
+              href="#venue"
+              class="mobile-nav-link block rounded-lg px-3 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:bg-gold/10 hover:text-gold"
+              >Venue</a
+            >
+          </li>
+          <li>
+            <a
+              href="#gallery"
+              class="mobile-nav-link block rounded-lg px-3 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:bg-gold/10 hover:text-gold"
+              >Gallery</a
+            >
+          </li>
+          <li>
+            <a
+              href="#rsvp"
+              class="mobile-nav-link block rounded-lg px-3 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:bg-gold/10 hover:text-gold"
+              >RSVP &amp; Wishes</a
+            >
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="relative">
+      <!-- 1. Hero Section -->
+      <section
+        id="home"
+        class="relative flex min-h-screen items-center justify-center overflow-hidden"
+      >
+        <img
+          src="images/hero.png"
+          alt="Renju and Dilna"
+          class="absolute inset-0 h-full w-full object-cover object-center scale-105"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-background/85 via-background/75 to-background/95"
+        ></div>
+
+        <div class="relative z-10 mx-auto max-w-3xl px-5 py-28 text-center">
+          <p
+            class="text-xs font-semibold uppercase tracking-[0.4em] text-gold drop-shadow-sm reveal"
+          >
+            We're getting married
+          </p>
+
+          <h1
+            class="mt-6 font-serif text-6xl font-normal leading-none tracking-tight text-foreground drop-shadow-sm sm:text-7xl md:text-8xl reveal reveal-delay-1"
+          >
+            Renju <span class="text-gold">&amp;</span> Dilna
+          </h1>
+
+          <div
+            class="mt-6 flex items-center justify-center gap-4 reveal reveal-delay-1"
+          >
+            <span class="h-px w-12 gold-line"></span>
+            <p class="text-sm font-medium uppercase tracking-[0.25em] text-foreground">
+              Save the Date
+            </p>
+            <span class="h-px w-12 gold-line"></span>
+          </div>
+
+          <p
+            class="mx-auto mt-6 max-w-lg text-base font-normal leading-relaxed text-foreground/95 sm:text-lg reveal reveal-delay-2"
+          >
+            Together with their families, invite you to celebrate their wedding
+          </p>
+
+          <!-- Countdown Timer -->
+          <div
+            class="mt-10 flex items-center justify-center gap-3 sm:gap-5 reveal reveal-delay-2"
+          >
+            <div
+              class="glass min-w-[68px] rounded-xl px-3 py-3 sm:min-w-[84px] sm:px-4 sm:py-4"
+            >
+              <div
+                id="cd-days"
+                class="font-serif text-3xl font-light tabular-nums text-foreground sm:text-4xl"
+              >
+                00
+              </div>
+              <div
+                class="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
+              >
+                Days
+              </div>
+            </div>
+            <div
+              class="glass min-w-[68px] rounded-xl px-3 py-3 sm:min-w-[84px] sm:px-4 sm:py-4"
+            >
+              <div
+                id="cd-hours"
+                class="font-serif text-3xl font-light tabular-nums text-foreground sm:text-4xl"
+              >
+                00
+              </div>
+              <div
+                class="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
+              >
+                Hours
+              </div>
+            </div>
+            <div
+              class="glass min-w-[68px] rounded-xl px-3 py-3 sm:min-w-[84px] sm:px-4 sm:py-4"
+            >
+              <div
+                id="cd-minutes"
+                class="font-serif text-3xl font-light tabular-nums text-foreground sm:text-4xl"
+              >
+                00
+              </div>
+              <div
+                class="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
+              >
+                Minutes
+              </div>
+            </div>
+            <div
+              class="glass min-w-[68px] rounded-xl px-3 py-3 sm:min-w-[84px] sm:px-4 sm:py-4"
+            >
+              <div
+                id="cd-seconds"
+                class="font-serif text-3xl font-light tabular-nums text-foreground sm:text-4xl"
+              >
+                00
+              </div>
+              <div
+                class="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
+              >
+                Seconds
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 reveal reveal-delay-3">
+            <a
+              href="#couple"
+              class="inline-flex items-center justify-center rounded-full bg-gold px-8 py-3.5 text-sm font-medium uppercase tracking-[0.15em] text-gold-foreground shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+            >
+              View Invitation
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Couple Section -->
+      <section id="couple" class="bg-background py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl px-5">
+          <div class="text-center reveal">
+            <p class="text-xs font-medium uppercase tracking-[0.35em] text-gold">
+              The Beloved
+            </p>
+            <h2
+              class="mt-3 font-serif text-4xl font-light leading-tight text-foreground sm:text-5xl"
+            >
+              Bride &amp; Groom
+            </h2>
+            <div class="mt-5 flex items-center justify-center gap-3">
+              <span class="h-px w-10 gold-line"></span>
+              <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+              <span class="h-px w-10 gold-line"></span>
+            </div>
+          </div>
+
+          <div
+            class="mt-16 grid items-start gap-14 md:grid-cols-[1fr_auto_1fr] md:gap-8"
+          >
+            <!-- Groom -->
+            <div class="group flex flex-col items-center text-center reveal">
+              <div
+                class="relative aspect-[3/4] w-full max-w-xs overflow-hidden rounded-t-full border border-gold/25"
+              >
+                <img
+                  src="images/groom.jpg"
+                  alt="Renju Reghu"
+                  class="h-full w-full object-cover object-[35%_30%] transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent"
+                ></div>
+              </div>
+              <h3 class="mt-6 font-serif text-3xl font-light text-foreground">
+                Renju Reghu
+              </h3>
+              <p
+                class="mt-2 max-w-xs text-sm font-light leading-relaxed text-muted-foreground"
+              >
+                The Groom
+              </p>
+            </div>
+
+            <!-- Divider -->
+            <div
+              class="flex items-center justify-center md:pt-44 reveal reveal-delay-1"
+            >
+              <span class="font-serif text-5xl font-light text-gold">&amp;</span>
+            </div>
+
+            <!-- Bride -->
+            <div
+              class="group flex flex-col items-center text-center reveal reveal-delay-2"
+            >
+              <div
+                class="relative aspect-[3/4] w-full max-w-xs overflow-hidden rounded-t-full border border-gold/25"
+              >
+                <img
+                  src="images/bride.jpg"
+                  alt="Dilna Velayudhan"
+                  class="h-full w-full object-cover object-[50%_25%] transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent"
+                ></div>
+              </div>
+              <h3 class="mt-6 font-serif text-3xl font-light text-foreground">
+                Dilna Velayudhan
+              </h3>
+              <p
+                class="mt-2 max-w-xs text-sm font-light leading-relaxed text-muted-foreground"
+              >
+                The Bride
+              </p>
+            </div>
+          </div>
+
+          <!-- Our Story Card -->
+          <div class="mx-auto mt-16 max-w-2xl reveal">
+            <div class="glass rounded-2xl px-8 py-10 text-center">
+              <p
+                class="text-xs font-medium uppercase tracking-[0.35em] text-gold"
+              >
+                Our Story
+              </p>
+              <p
+                class="mt-4 font-serif text-xl font-light italic leading-relaxed text-foreground/90 sm:text-2xl"
+              >
+                &ldquo;Two people who have no reason to ever meet—it all began
+                like a movie story, nine years ago, at a railway station, where
+                I bought you a train ticket; and today, it has led us
+                here.&rdquo;
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Events Section -->
+      <section id="events" class="relative bg-secondary/40 py-24 sm:py-32">
+        <div class="mx-auto max-w-5xl px-5">
+          <div class="text-center reveal">
+            <p class="text-xs font-medium uppercase tracking-[0.35em] text-gold">
+              Save The Date
+            </p>
+            <h2
+              class="mt-3 font-serif text-4xl font-light leading-tight text-foreground sm:text-5xl"
+            >
+              Event Details
+            </h2>
+            <div class="mt-5 flex items-center justify-center gap-3">
+              <span class="h-px w-10 gold-line"></span>
+              <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+              <span class="h-px w-10 gold-line"></span>
+            </div>
+            <p
+              class="mx-auto mt-5 max-w-md text-sm font-light leading-relaxed text-muted-foreground"
+            >
+              We would be honored by your presence. Here is everything you need
+              to know about our special day.
+            </p>
+          </div>
+
+          <div class="relative mt-16">
+            <!-- Center Timeline Line -->
+            <div
+              class="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-gold/25 md:block"
+            ></div>
+
+            <div class="space-y-12">
+              <!-- Event 1 -->
+              <div
+                class="relative flex flex-col items-center md:flex-row md:justify-start reveal"
+              >
+                <div
+                  class="absolute left-1/2 top-8 hidden h-3 w-3 -translate-x-1/2 rotate-45 border border-gold bg-background md:block"
+                ></div>
+                <div
+                  class="glass w-full rounded-2xl p-8 md:w-[calc(50%-2.5rem)]"
+                >
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-gold"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="font-serif text-2xl font-light text-foreground">
+                        Wedding Ceremony
+                      </h3>
+                      <p class="text-xs uppercase tracking-[0.2em] text-gold">
+                        The sacred vows
+                      </p>
+                    </div>
+                  </div>
+                  <div class="mt-6 space-y-3 text-sm text-foreground/85">
+                    <div class="flex items-center gap-2.5">
+                      <svg
+                        class="text-gold shrink-0"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect width="18" height="18" x="3" y="4" rx="2" />
+                        <path d="M16 2v4" />
+                        <path d="M8 2v4" />
+                        <path d="M3 10h18" />
+                      </svg>
+                      <span>Date to be announced</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                      <svg
+                        class="text-gold shrink-0"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                      <span>Time to be announced</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                      <svg
+                        class="text-gold shrink-0"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"
+                        />
+                      </svg>
+                      <span>Dress code: Traditional &amp; Formal</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Event 2 -->
+              <div
+                class="relative flex flex-col items-center md:flex-row md:justify-end reveal reveal-delay-1"
+              >
+                <div
+                  class="absolute left-1/2 top-8 hidden h-3 w-3 -translate-x-1/2 rotate-45 border border-gold bg-background md:block"
+                ></div>
+                <div
+                  class="glass w-full rounded-2xl p-8 md:w-[calc(50%-2.5rem)]"
+                >
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-gold"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M8 22h8" />
+                        <path d="M12 15v7" />
+                        <path d="M7 2h10l-1.5 9a3.5 3.5 0 0 1-7 0Z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="font-serif text-2xl font-light text-foreground">
+                        Reception
+                      </h3>
+                      <p class="text-xs uppercase tracking-[0.2em] text-gold">
+                        An evening of celebration
+                      </p>
+                    </div>
+                  </div>
+                  <div class="mt-6 space-y-3 text-sm text-foreground/85">
+                    <div class="flex items-center gap-2.5">
+                      <svg
+                        class="text-gold shrink-0"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect width="18" height="18" x="3" y="4" rx="2" />
+                        <path d="M16 2v4" />
+                        <path d="M8 2v4" />
+                        <path d="M3 10h18" />
+                      </svg>
+                      <span>Date to be announced</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                      <svg
+                        class="text-gold shrink-0"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                      <span>Time to be announced</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                      <svg
+                        class="text-gold shrink-0"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"
+                        />
+                      </svg>
+                      <span>Dress code: Cocktail Elegant</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Venue Section -->
+      <section id="venue" class="bg-background py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl px-5">
+          <div class="text-center reveal">
+            <p class="text-xs font-medium uppercase tracking-[0.35em] text-gold">
+              Where To Celebrate
+            </p>
+            <h2
+              class="mt-3 font-serif text-4xl font-light leading-tight text-foreground sm:text-5xl"
+            >
+              The Venue
+            </h2>
+            <div class="mt-5 flex items-center justify-center gap-3">
+              <span class="h-px w-10 gold-line"></span>
+              <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+              <span class="h-px w-10 gold-line"></span>
+            </div>
+          </div>
+
+          <div class="mt-16 grid gap-8 lg:grid-cols-2">
+            <!-- Venue Photo -->
+            <div
+              class="relative min-h-[280px] overflow-hidden rounded-2xl border border-gold/20 reveal"
+            >
+              <img
+                src="images/photo-3.jpg"
+                alt="Renju and Dilna"
+                class="h-full w-full object-cover object-center"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent"
+              ></div>
+            </div>
+
+            <!-- Venue Card & Map -->
+            <div class="glass flex flex-1 flex-col rounded-2xl p-8 reveal reveal-delay-1">
+              <div class="flex items-start gap-4">
+                <div
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/30 text-gold"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                    />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-serif text-3xl font-light text-foreground">
+                    Venue To Be Announced
+                  </h3>
+                  <p class="mt-1 text-sm text-muted-foreground">
+                    Kerala, India
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="mt-6 overflow-hidden rounded-xl border border-gold/15"
+              >
+                <iframe
+                  title="Map showing Kerala, India"
+                  src="https://www.google.com/maps?q=Kerala,+India&output=embed"
+                  class="h-56 w-full border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Kerala,+India"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm font-medium uppercase tracking-[0.15em] text-gold-foreground shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                </svg>
+                Get Directions
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Gallery Section -->
+      <section id="gallery" class="bg-secondary/40 py-24 sm:py-32">
+        <div class="mx-auto max-w-6xl px-5">
+          <div class="text-center reveal">
+            <p class="text-xs font-medium uppercase tracking-[0.35em] text-gold">
+              Cherished Moments
+            </p>
+            <h2
+              class="mt-3 font-serif text-4xl font-light leading-tight text-foreground sm:text-5xl"
+            >
+              Our Gallery
+            </h2>
+            <div class="mt-5 flex items-center justify-center gap-3">
+              <span class="h-px w-10 gold-line"></span>
+              <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+              <span class="h-px w-10 gold-line"></span>
+            </div>
+          </div>
+
+          <div
+            class="mt-16 grid auto-rows-[220px] grid-cols-2 gap-4 sm:grid-cols-3 lg:auto-rows-[240px]"
+          >
+            <!-- Photo 1 (tall) -->
+            <button
+              type="button"
+              data-gallery-index="0"
+              class="gallery-item group relative row-span-2 overflow-hidden rounded-2xl border border-gold/15 focus:outline-none focus:ring-2 focus:ring-gold reveal"
+            >
+              <img
+                src="images/photo-2.jpg"
+                alt="Renju and Dilna standing together outdoors"
+                class="h-full w-full object-cover object-[50%_5%] transition-transform duration-700 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-background/0 transition-colors duration-300 group-hover:bg-background/25"
+              ></div>
+            </button>
+
+            <!-- Photo 2 (wide on sm+) -->
+            <button
+              type="button"
+              data-gallery-index="1"
+              class="gallery-item group relative sm:col-span-2 overflow-hidden rounded-2xl border border-gold/15 focus:outline-none focus:ring-2 focus:ring-gold reveal reveal-delay-1"
+            >
+              <img
+                src="images/photo-4.jpg"
+                alt="Renju and Dilna smiling at an outdoor cafe"
+                class="h-full w-full object-cover object-[50%_75%] transition-transform duration-700 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-background/0 transition-colors duration-300 group-hover:bg-background/25"
+              ></div>
+            </button>
+
+            <!-- Photo 3 -->
+            <button
+              type="button"
+              data-gallery-index="2"
+              class="gallery-item group relative overflow-hidden rounded-2xl border border-gold/15 focus:outline-none focus:ring-2 focus:ring-gold reveal reveal-delay-1"
+            >
+              <img
+                src="images/photo-1.jpg"
+                alt="Couple mirror selfie"
+                class="h-full w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-background/0 transition-colors duration-300 group-hover:bg-background/25"
+              ></div>
+            </button>
+
+            <!-- Photo 4 -->
+            <button
+              type="button"
+              data-gallery-index="3"
+              class="gallery-item group relative overflow-hidden rounded-2xl border border-gold/15 focus:outline-none focus:ring-2 focus:ring-gold reveal reveal-delay-2"
+            >
+              <img
+                src="images/photo-3.jpg"
+                alt="Renju and Dilna by warm table lamp light"
+                class="h-full w-full object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-background/0 transition-colors duration-300 group-hover:bg-background/25"
+              ></div>
+            </button>
+
+            <!-- Photo 5 -->
+            <button
+              type="button"
+              data-gallery-index="4"
+              class="gallery-item group relative overflow-hidden rounded-2xl border border-gold/15 focus:outline-none focus:ring-2 focus:ring-gold reveal"
+            >
+              <img
+                src="images/photo-6.jpg"
+                alt="Playful couple mirror selfie"
+                class="h-full w-full object-cover object-[50%_25%] transition-transform duration-700 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-background/0 transition-colors duration-300 group-hover:bg-background/25"
+              ></div>
+            </button>
+
+            <!-- Photo 6 -->
+            <button
+              type="button"
+              data-gallery-index="5"
+              class="gallery-item group relative overflow-hidden rounded-2xl border border-gold/15 focus:outline-none focus:ring-2 focus:ring-gold reveal reveal-delay-1"
+            >
+              <img
+                src="images/photo-5.jpg"
+                alt="Couple embracing mirror selfie"
+                class="h-full w-full object-cover object-[50%_25%] transition-transform duration-700 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-background/0 transition-colors duration-300 group-hover:bg-background/25"
+              ></div>
+            </button>
+
+            <!-- Photo 7 -->
+            <button
+              type="button"
+              data-gallery-index="6"
+              class="gallery-item group relative overflow-hidden rounded-2xl border border-gold/15 focus:outline-none focus:ring-2 focus:ring-gold reveal reveal-delay-2"
+            >
+              <img
+                src="images/photo-7.jpg"
+                alt="Renju and Dilna smiling close together"
+                class="h-full w-full object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-background/0 transition-colors duration-300 group-hover:bg-background/25"
+              ></div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Combined RSVP & Guest Wishes Section -->
+      <section id="rsvp" class="bg-background py-24 sm:py-32">
+        <div class="mx-auto max-w-5xl px-5">
+          <div class="text-center reveal">
+            <p class="text-xs font-medium uppercase tracking-[0.35em] text-gold">
+              Join Us &amp; Send Blessings
+            </p>
+            <h2
+              class="mt-3 font-serif text-4xl font-light leading-tight text-foreground sm:text-5xl"
+            >
+              RSVP &amp; Wishes
+            </h2>
+            <div class="mt-5 flex items-center justify-center gap-3">
+              <span class="h-px w-10 gold-line"></span>
+              <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+              <span class="h-px w-10 gold-line"></span>
+            </div>
+            <p
+              class="mx-auto mt-5 max-w-md text-sm font-light leading-relaxed text-muted-foreground"
+            >
+              Kindly respond and leave a blessing for the couple — your words
+              will become a keepsake they treasure forever.
+            </p>
+          </div>
+
+          <div class="glass mx-auto mt-14 max-w-2xl rounded-2xl p-8 sm:p-10 reveal">
+            <form id="rsvp-form" class="space-y-6">
+              <div>
+                <label
+                  for="rsvp-name"
+                  class="block text-xs uppercase tracking-[0.2em] text-foreground/70"
+                  >Guest Name</label
+                >
+                <input
+                  id="rsvp-name"
+                  type="text"
+                  required
+                  placeholder="Your full name"
+                  class="mt-2 w-full rounded-xl border border-gold/25 bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-gold focus:outline-none"
+                />
+              </div>
+
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    for="rsvp-phone"
+                    class="block text-xs uppercase tracking-[0.2em] text-foreground/70"
+                    >Phone Number</label
+                  >
+                  <input
+                    id="rsvp-phone"
+                    type="tel"
+                    required
+                    placeholder="+91 ..."
+                    class="mt-2 w-full rounded-xl border border-gold/25 bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-gold focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="rsvp-guests"
+                    class="block text-xs uppercase tracking-[0.2em] text-foreground/70"
+                    >Number of Guests</label
+                  >
+                  <select
+                    id="rsvp-guests"
+                    class="mt-2 w-full rounded-xl border border-gold/25 bg-background/60 px-4 py-3 text-sm text-foreground focus:border-gold focus:outline-none"
+                  >
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5+">5+</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <span
+                  class="block text-xs uppercase tracking-[0.2em] text-foreground/70"
+                  >Will you attend?</span
+                >
+                <div class="mt-2 grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    id="attend-yes"
+                    data-attending="yes"
+                    class="rounded-xl border border-gold bg-gold/15 px-4 py-3 text-sm font-medium text-foreground transition-all"
+                  >
+                    Joyfully Accept
+                  </button>
+                  <button
+                    type="button"
+                    id="attend-no"
+                    data-attending="no"
+                    class="rounded-xl border border-gold/25 px-4 py-3 text-sm font-medium text-muted-foreground transition-all hover:border-gold/50"
+                  >
+                    Regretfully Decline
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="rsvp-wish"
+                  class="block text-xs uppercase tracking-[0.2em] text-foreground/70"
+                  >Your Wish for the Couple</label
+                >
+                <textarea
+                  id="rsvp-wish"
+                  rows="3"
+                  placeholder="Write a blessing or wish for Renju &amp; Dilna (optional)..."
+                  class="mt-2 w-full rounded-xl border border-gold/25 bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-gold focus:outline-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm font-medium uppercase tracking-[0.15em] text-gold-foreground shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
+                  />
+                  <path d="m21.854 2.147-10.94 10.939" />
+                </svg>
+                Send RSVP &amp; Wish
+              </button>
+            </form>
+
+            <!-- RSVP Confirmation State -->
+            <div id="rsvp-confirmation" class="hidden py-6 text-center">
+              <div
+                class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold/40 bg-gold/15 text-gold"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </div>
+              <h3
+                id="rsvp-thanks-heading"
+                class="mt-5 font-serif text-3xl font-light text-foreground"
+              >
+                Thank you!
+              </h3>
+              <p
+                id="rsvp-thanks-body"
+                class="mx-auto mt-3 max-w-sm text-sm font-light leading-relaxed text-muted-foreground"
+              >
+                We are overjoyed that you will be celebrating with us. See you
+                there!
+              </p>
+              <button
+                type="button"
+                id="rsvp-reset"
+                class="mt-6 rounded-full border border-gold/30 px-6 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-foreground transition-colors hover:border-gold hover:text-gold"
+              >
+                Submit another response
+              </button>
+            </div>
+          </div>
+
+          <!-- Masonry Wish Cards -->
+          <div class="mt-20">
+            <p
+              class="text-center text-xs font-medium uppercase tracking-[0.35em] text-gold reveal"
+            >
+              From The Heart
+            </p>
+            <div
+              id="wishes-grid"
+              class="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5 [&>*]:break-inside-avoid"
+            >
+              <figure class="glass rounded-2xl p-6 reveal">
+                <svg
+                  class="text-gold/50"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"
+                  />
+                  <path
+                    d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"
+                  />
+                </svg>
+                <blockquote
+                  class="mt-3 text-sm font-light leading-relaxed text-foreground/90"
+                >
+                  Wishing you both a lifetime of love, laughter, and endless
+                  adventures together. So thrilled to celebrate this beautiful
+                  union!
+                </blockquote>
+                <figcaption
+                  class="mt-4 text-xs font-medium uppercase tracking-[0.2em] text-gold"
+                >
+                  Friends &amp; Family
+                </figcaption>
+              </figure>
+
+              <figure class="glass rounded-2xl p-6 reveal reveal-delay-1">
+                <svg
+                  class="text-gold/50"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"
+                  />
+                  <path
+                    d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"
+                  />
+                </svg>
+                <blockquote
+                  class="mt-3 text-sm font-light leading-relaxed text-foreground/90"
+                >
+                  Nine years from that train ticket to forever — watching your
+                  story unfold has been such a joy. Congratulations, Renju &amp;
+                  Dilna!
+                </blockquote>
+                <figcaption
+                  class="mt-4 text-xs font-medium uppercase tracking-[0.2em] text-gold"
+                >
+                  Close Friends
+                </figcaption>
+              </figure>
+
+              <figure class="glass rounded-2xl p-6 reveal reveal-delay-2">
+                <svg
+                  class="text-gold/50"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"
+                  />
+                  <path
+                    d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"
+                  />
+                </svg>
+                <blockquote
+                  class="mt-3 text-sm font-light leading-relaxed text-foreground/90"
+                >
+                  May your journey together be blessed with endless warmth,
+                  happiness, and love.
+                </blockquote>
+                <figcaption
+                  class="mt-4 text-xs font-medium uppercase tracking-[0.2em] text-gold"
+                >
+                  With Love &amp; Blessings
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Footer -->
+      <footer class="relative overflow-hidden bg-secondary/40 py-20">
+        <div class="mx-auto max-w-3xl px-5 text-center reveal">
+          <p class="text-xs font-medium uppercase tracking-[0.4em] text-gold">
+            With love &amp; gratitude
+          </p>
+          <h2
+            class="mt-4 font-serif text-4xl font-light text-foreground sm:text-5xl"
+          >
+            Renju <span class="text-gold">&amp;</span> Dilna
+          </h2>
+          <p class="mt-3 text-xs uppercase tracking-[0.25em] text-muted-foreground">
+            Save the Date
+          </p>
+
+          <div class="mt-6 flex items-center justify-center gap-3">
+            <span class="h-px w-10 gold-line"></span>
+            <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+            <span class="h-px w-10 gold-line"></span>
+          </div>
+
+          <p
+            class="mx-auto mt-6 max-w-md font-serif text-lg font-light italic text-foreground/80"
+          >
+            &ldquo;Thank you for being part of our love story. Your presence and
+            blessings mean the world to us.&rdquo;
+          </p>
+
+          <div class="mt-8 flex items-center justify-center gap-4">
+            <a
+              href="#gallery"
+              aria-label="Gallery"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/25 text-foreground/80 transition-colors hover:border-gold hover:text-gold"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"
+                />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
+            </a>
+            <a
+              href="#rsvp"
+              aria-label="RSVP"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/25 text-foreground/80 transition-colors hover:border-gold hover:text-gold"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </a>
+            <button
+              type="button"
+              id="share-btn"
+              aria-label="Share invitation"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/25 text-foreground/80 transition-colors hover:border-gold hover:text-gold"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+                <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+              </svg>
+            </button>
+          </div>
+
+          <p class="mt-10 text-xs text-muted-foreground/70">
+            Made with love for our special day
+          </p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Gallery Lightbox Modal -->
+    <div
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo gallery lightbox"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+    >
+      <button
+        id="lightbox-close"
+        type="button"
+        aria-label="Close"
+        class="absolute right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition-colors hover:border-gold hover:text-gold"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+
+      <button
+        id="lightbox-prev"
+        type="button"
+        aria-label="Previous image"
+        class="absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition-colors hover:border-gold hover:text-gold sm:left-8"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[82vh] max-w-[88vw] rounded-xl object-contain shadow-2xl"
+      />
+
+      <button
+        id="lightbox-next"
+        type="button"
+        aria-label="Next image"
+        class="absolute right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition-colors hover:border-gold hover:text-gold sm:right-8"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
