@@ -72,6 +72,20 @@ body {
   background: linear-gradient(to right, transparent, var(--gold), transparent);
 }
 
+.hero-scrim {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--background) 82%, transparent) 0%,
+    color-mix(in srgb, var(--background) 72%, transparent) 50%,
+    color-mix(in srgb, var(--background) 94%, transparent) 100%
+  );
+}
+
+.hero-title-shadow {
+  text-shadow: 0 2px 20px color-mix(in srgb, var(--background) 90%, transparent),
+    0 1px 4px color-mix(in srgb, var(--background) 80%, transparent);
+}
+
 input,
 textarea,
 select {
