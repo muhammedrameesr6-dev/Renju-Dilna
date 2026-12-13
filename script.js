@@ -51,8 +51,8 @@
     link.addEventListener("click", () => setMenuOpen(false));
   });
 
-  // 3. Live Countdown Timer (update targetDate once exact wedding date is confirmed)
-  const targetDate = new Date("2027-01-15T10:00:00+05:30").getTime();
+  // 3. Live Countdown Timer
+  const targetDate = new Date("2027-01-31T10:00:00+05:30").getTime();
   const cdDays = document.getElementById("cd-days");
   const cdHours = document.getElementById("cd-hours");
   const cdMinutes = document.getElementById("cd-minutes");
