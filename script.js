@@ -300,21 +300,24 @@
     }
   });
 
-  // Try autoplay, and fall back to starting on first user gesture
+  // Auto-on: attempt autoplay immediately on load and on first user interaction
   tryPlayMusic();
+  window.addEventListener("load", tryPlayMusic, { once: true });
+
+  const gestureEvents = ["pointerdown", "touchstart", "click", "scroll", "keydown"];
   const startOnGesture = () => {
     if (!userMuted && bgMusic && bgMusic.paused) {
       tryPlayMusic();
     }
     if (bgMusic && !bgMusic.paused) {
-      document.removeEventListener("click", startOnGesture);
-      document.removeEventListener("touchstart", startOnGesture);
-      document.removeEventListener("keydown", startOnGesture);
+      gestureEvents.forEach((evt) =>
+        document.removeEventListener(evt, startOnGesture)
+      );
     }
   };
-  document.addEventListener("click", startOnGesture);
-  document.addEventListener("touchstart", startOnGesture, { passive: true });
-  document.addEventListener("keydown", startOnGesture);
+  gestureEvents.forEach((evt) =>
+    document.addEventListener(evt, startOnGesture, { passive: true })
+  );
 
   // 9. Share Button
   const shareBtn = document.getElementById("share-btn");
