@@ -260,64 +260,30 @@
     rsvpForm?.classList.remove("hidden");
   });
 
-  // 8. Background Music Player
+  // 8. Background Music (Full-time continuous autoplay, no mute toggle)
   const bgMusic = document.getElementById("bg-music");
-  const musicToggle = document.getElementById("music-toggle");
-  const iconMusicOn = document.getElementById("icon-music-on");
-  const iconMusicOff = document.getElementById("icon-music-off");
-  let userMuted = false;
-
   if (bgMusic) {
     bgMusic.volume = 0.45;
   }
 
-  function syncMusicIcons(isPlaying) {
-    iconMusicOn?.classList.toggle("hidden", !isPlaying);
-    iconMusicOff?.classList.toggle("hidden", isPlaying);
-    musicToggle?.classList.toggle("animate-pulse", isPlaying);
+  function tryPlayMusic() {
+    if (!bgMusic || !bgMusic.paused) return;
+    bgMusic.play().catch(() => {
+      // Browser blocked autoplay until first user interaction
+    });
   }
 
-  async function tryPlayMusic() {
-    if (!bgMusic || userMuted) return;
-    try {
-      await bgMusic.play();
-      syncMusicIcons(true);
-    } catch {
-      syncMusicIcons(false);
-    }
-  }
-
-  musicToggle?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (!bgMusic) return;
-    if (bgMusic.paused) {
-      userMuted = false;
-      tryPlayMusic();
-    } else {
-      userMuted = true;
-      bgMusic.pause();
-      syncMusicIcons(false);
-    }
-  });
-
-  // Auto-on: attempt autoplay immediately on load and on first user interaction
   tryPlayMusic();
   window.addEventListener("load", tryPlayMusic, { once: true });
 
   const gestureEvents = ["pointerdown", "touchstart", "click", "scroll", "keydown"];
-  const startOnGesture = () => {
-    if (!userMuted && bgMusic && bgMusic.paused) {
-      tryPlayMusic();
-    }
-    if (bgMusic && !bgMusic.paused) {
-      gestureEvents.forEach((evt) =>
-        document.removeEventListener(evt, startOnGesture)
-      );
-    }
-  };
   gestureEvents.forEach((evt) =>
-    document.addEventListener(evt, startOnGesture, { passive: true })
+    document.addEventListener(evt, tryPlayMusic, { passive: true })
   );
+
+  bgMusic?.addEventListener("pause", () => {
+    setTimeout(tryPlayMusic, 100);
+  });
 
   // 9. Share Button
   const shareBtn = document.getElementById("share-btn");
